@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <a href="/" style="text-decoration:none; color:inherit;"><h1>🔍 LAH标准智能检索引擎 V4</h1></a>
+</div>
+
+<div class="results show">
+    {% if error %}
+        <div class="empty"><h3>❌ 错误</h3><p>{{ error }}</p></div>
+    {% else %}
+        <div class="result-header">
+            <h2>{{ title }}</h2>
+            <p>{{ desc }}</p>
+        </div>
+        
+        <div class="list-box">
+            {% for id in ids %}
+                <a href="/detail/{{ id }}" class="list-item" style="display:block; text-decoration:none;">
+                    {{ id }} 
+                    <span style="float:right; font-size:12px; font-weight:normal; color:#666">点击查看详情 &rarr;</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

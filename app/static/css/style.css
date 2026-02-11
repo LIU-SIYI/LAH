@@ -1,0 +1,86 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#1e3a5f 0%,#2d5a87 100%);min-height:100vh;padding:20px}
+.container{max-width:1800px;margin:0 auto}
+.header{background:#fff;padding:30px 40px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2);margin-bottom:20px}
+.header h1{color:#1e3a5f;font-size:28px;margin-bottom:10px}
+.tags{margin-top:12px}
+.tag{display:inline-block;background:#1e3a5f;color:#fff;padding:6px 14px;margin:4px;border-radius:15px;font-size:12px;font-weight:600}
+.tag.translate{background:#22c55e}
+#stats{margin-top:15px;color:#1e3a5f;font-weight:600;font-size:14px}
+
+.search-box{background:#fff;padding:25px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2);margin-bottom:20px}
+.examples{background:#f0f4f8;border-left:4px solid #1e3a5f;padding:20px;border-radius:8px;margin-bottom:20px}
+.examples h4{color:#1e3a5f;margin-bottom:12px;font-size:14px}
+.example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.ex-btn{padding:10px 16px;background:#fff;border:2px solid #1e3a5f;border-radius:6px;color:#1e3a5f;font-size:13px;cursor:pointer;transition:all 0.2s;font-weight:600}
+.ex-btn:hover{background:#1e3a5f;color:#fff}
+.search-row{display:flex;gap:12px}
+.search-input{flex:1;padding:16px 20px;font-size:16px;border:2px solid #ddd;border-radius:8px}
+.search-input:focus{outline:none;border-color:#1e3a5f}
+.search-btn{padding:16px 40px;font-size:16px;font-weight:700;color:#fff;background:#1e3a5f;border:none;border-radius:8px;cursor:pointer}
+.search-btn:hover{background:#2d5a87}
+
+.results{background:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2)}
+.result-header{background:linear-gradient(135deg,#1e3a5f 0%,#2d5a87 100%);color:#fff;padding:25px 30px;border-radius:10px;margin-bottom:25px}
+.result-header h2{font-size:24px;margin-bottom:8px}
+.result-header p{font-size:14px;opacity:0.9}
+
+/* 翻译状态 */
+.translate-status{background:#f0fdf4;border:1px solid #22c55e;padding:12px 20px;border-radius:8px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.translate-status.error{background:#fef2f2;border-color:#ef4444}
+.translate-status .icon{font-size:20px}
+.translate-status .text{font-size:14px;color:#166534}
+.translate-status.error .text{color:#dc2626}
+
+/* 版本区块 */
+.version-block{margin-bottom:25px;border:2px solid #e5e7eb;border-radius:10px;overflow:hidden}
+.version-head{background:#f3f4f6;padding:15px 20px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.version-name{font-size:16px;font-weight:700;color:#1e3a5f}
+.version-tag{font-size:11px;padding:4px 10px;border-radius:4px;font-weight:600}
+.version-tag.old{background:#fee2e2;color:#991b1b}
+.version-tag.mid{background:#dbeafe;color:#1e40af}
+.version-tag.new{background:#dcfce7;color:#166534}
+.version-meta{font-size:12px;color:#6b7280}
+.translate-btn{padding:8px 16px;font-size:12px;font-weight:600;color:#fff;background:#22c55e;border:none;border-radius:6px;cursor:pointer;transition:all 0.2s}
+.translate-btn:hover{background:#16a34a}
+.translate-btn:disabled{background:#9ca3af;cursor:not-allowed}
+.translate-btn.loading{background:#f59e0b}
+
+/* 双栏布局 */
+.dual-content{display:grid;grid-template-columns:1fr 1fr;min-height:200px}
+.content-col{padding:20px;overflow-y:auto;max-height:400px}
+.content-col.original{background:#fafafa;border-right:2px solid #e5e7eb}
+.content-col.translated{background:#f0fdf4}
+.content-col h4{font-size:13px;font-weight:600;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid currentColor;display:flex;align-items:center;gap:8px}
+.content-col.original h4{color:#64748b}
+.content-col.translated h4{color:#16a34a}
+.content-col pre{font-family:'Consolas','Microsoft YaHei',monospace;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.content-col.original pre{color:#1f2937}
+.content-col.translated pre{color:#166534}
+.translating{color:#f59e0b;font-style:italic}
+
+/* 差异分析 */
+.diff-box{background:#fef3f2;border-left:4px solid #ef4444;padding:25px;border-radius:8px;margin-top:25px}
+.diff-box h3{color:#dc2626;font-size:18px;margin-bottom:20px}
+.diff-section{background:#fff;padding:20px;border-radius:8px;margin-bottom:15px;border:1px solid #fecaca}
+.diff-section h4{color:#b91c1c;font-size:14px;margin-bottom:15px;padding-bottom:10px;border-bottom:1px dashed #fecaca}
+
+.sentence{padding:10px 15px;margin:8px 0;border-radius:6px;font-size:13px;line-height:1.6;font-family:'Consolas','Microsoft YaHei',monospace}
+.sentence.added{background:#dcfce7;border-left:4px solid #22c55e;color:#166534}
+.sentence.removed{background:#fee2e2;border-left:4px solid #ef4444;color:#991b1b}
+.sentence.changed{background:#fef9c3;border-left:4px solid #eab308;color:#854d0e}
+.sentence-label{font-size:11px;font-weight:700;margin-bottom:4px;display:block}
+
+/* 列表 */
+.list-box{max-height:600px;overflow-y:auto}
+.list-item{padding:14px 20px;border:1px solid #e5e7eb;border-radius:6px;margin:8px 0;cursor:pointer;transition:all 0.2s;font-family:Consolas,monospace;font-size:15px;font-weight:600;color:#1e3a5f}
+.list-item:hover{background:#f0f4f8;border-color:#1e3a5f;transform:translateX(5px)}
+
+.empty{text-align:center;padding:60px;color:#6b7280}
+.empty h3{font-size:20px;color:#1e3a5f;margin-bottom:10px}
+
+@media(max-width:900px){
+  .dual-content{grid-template-columns:1fr}
+  .content-col.original{border-right:none;border-bottom:2px solid #e5e7eb}
+}

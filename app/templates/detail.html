@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <a href="/" style="text-decoration:none; color:inherit;"><h1>🔍 LAH标准智能检索引擎 V4</h1></a>
+</div>
+
+<div class="result-header">
+    <h2>【ID: {{ item_id }}】版本对照</h2>
+</div>
+
+<!-- Versions -->
+{% for v_name in ['旧版', '更新版', '最新版'] %}
+    {% set v_data = item.get(v_name, {}) %}
+    {% if v_data.found %}
+        {% set label_info = {'旧版': '2025年4月前', '更新版': '2025年6月', '最新版': '2025年8月'}.get(v_name, '') %}
+        {% set cls = {'旧版': 'old', '更新版': 'mid', '最新版': 'new'}.get(v_name, '') %}
+        
+        <div class="version-block">
+            <div class="version-head">
+                <div class="version-name"><span class="version-tag {{ cls }}">{{ v_name }}</span> {{ label_info }}</div>
+                <div class="version-meta">Type: {{ v_data.type }} | Line: {{ v_data.start_line }}-{{ v_data.end_line }}</div>
+                <!-- Use a safe ID for JS -->
+                {% set safe_id = v_name | replace('版', '') %} 
+                <button class="translate-btn" onclick="translateText(this, '{{ safe_id }}')">🌐 翻译</button>
+            </div>
+            
+            <div class="content-stack">
+                <div class="content-row original">
+                    <h4>🌐 原文</h4>
+                    <pre id="orig-{{ safe_id }}">{{ v_data.context }}</pre>
+                </div>
+                
+                <div class="content-row translated" id="trans-box-{{ safe_id }}" style="display:none; margin-top: 15px; border-top: 1px dashed #e5e7eb; padding-top: 15px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h4>🇨🇳 译文</h4>
+                        <button class="copy-btn" onclick="copyText('trans-{{ safe_id }}')" style="padding:4px 8px; font-size:12px; cursor:pointer;">📋 复制</button>
+                    </div>
+                    <pre id="trans-{{ safe_id }}" style="color:#166534; background:#f0fdf4; padding:10px; border-radius:4px; margin-top:5px;"></pre>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endfor %}
+
+<!-- Diff Analysis -->
+<div class="diff-box">
+    <h3>🔄 版本差异对比</h3>
+    
+    {% for key, diff in diffs.items() %}
+        <div class="diff-section">
+            <h4>
+                {% if key == 'old_v_updated' %} 旧版 → 更新版
+                {% elif key == 'updated_v_latest' %} 更新版 → 最新版
+                {% elif key == 'old_v_latest' %} 旧版 → 最新版 (跳过更新版)
+                {% endif %}
+            </h4>
+            
+            {% if not diff.added and not diff.removed and not diff.changed %}
+                 <div class="sentence" style="background:#f0fdf4;border-left-color:#22c55e;color:#166534">✓ 内容完全一致</div>
+            {% else %}
+                {% for s in diff.added %}
+                    <div class="sentence added"><span class="sentence-label">➕ 新增</span>{{ s }}</div>
+                {% endfor %}
+                {% for s in diff.removed %}
+                    <div class="sentence removed"><span class="sentence-label">➖ 删除</span>{{ s }}</div>
+                {% endfor %}
+                {% for c in diff.changed %}
+                    <div class="sentence changed"><span class="sentence-label">📝 变化</span>
+                        <div><strong>原：</strong>{{ c.old }}</div>
+                        <div><strong>新：</strong>{{ c.new }}</div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    {% if not item['旧版'].found and not item['更新版'].found and item['最新版'].found %}
+        <div class="diff-section">
+             <div class="sentence added"><span class="sentence-label">🆕 完全新增</span>该条目为最新版新增</div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function translateText(btn, idParams) {
+    const orig = document.getElementById('orig-' + idParams).innerText;
+    const targetBox = document.getElementById('trans-box-' + idParams);
+    const targetPre = document.getElementById('trans-' + idParams);
+    
+    if(!orig.trim()) return;
+    
+    btn.disabled = true;
+    const oldText = btn.innerText;
+    btn.innerText = '翻译中...';
+    
+    try {
+        const res = await fetch('/api/translate', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text: orig})
+        });
+        const data = await res.json();
+        
+        if(data.success) {
+            targetPre.innerText = data.translation;
+            targetBox.style.display = 'block'; // Show the box
+            btn.innerText = '✓ 已翻译';
+            
+            // Optional: Scroll to translation
+            targetBox.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        } else {
+            alert('错误: ' + data.error);
+            btn.innerText = oldText;
+            btn.disabled = false;
+        }
+    } catch(e) {
+        alert('请求失败');
+        btn.innerText = oldText;
+        btn.disabled = false;
+    }
+}
+
+function copyText(elementId) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('已复制到剪贴板');
+    }).catch(err => {
+        console.error('复制失败:', err);
+        // Fallback
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        alert('已复制到剪贴板');
+    });
+}
+</script>
+<style>
+.content-stack {
+    padding: 20px;
+    background: #fff;
+}
+.content-row h4 {
+    font-size: 14px;
+    color: #1e3a5f;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+.content-row pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Consolas', 'Microsoft YaHei', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+}
+</style>
+{% endblock %}

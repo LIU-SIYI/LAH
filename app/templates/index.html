@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>🔍 LAH标准智能检索引擎 V4 (Python)</h1>
+    <div class="tags">
+        <span class="tag">✓ 完整ID库</span>
+        <span class="tag">✓ 三版本原文对照</span>
+        <span class="tag">✓ 自动Diff检测</span>
+        <span class="tag translate">🌐 火山翻译</span>
+    </div>
+</div>
+
+<div class="search-box">
+    <div class="examples">
+        <h4>💡 快速检索（点击使用）：</h4>
+        <div class="example-grid">
+            <button class="ex-btn" onclick="setQ('20194880')">🔢 ID: 20194880</button>
+            <button class="ex-btn" onclick="setQ('最新版新增的条目')">📈 最新版新增</button>
+            <button class="ex-btn" onclick="setQ('需要评估的条目')">⏳ 待评估条目</button>
+            <button class="ex-btn" onclick="setQ('阻燃性')">🔥 阻燃性要求</button>
+            <button class="ex-btn" onclick="setQ('温度')">🌡️ 温度要求</button>
+        </div>
+    </div>
+    <form action="/search" method="get" class="search-row">
+        <input type="text" name="q" class="search-input" id="searchInput" placeholder="输入8位ID号 或 检索指令" value="{{ query }}">
+        <button type="submit" class="search-btn">🔍 检索</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function setQ(q) {
+    document.getElementById('searchInput').value = q;
+    document.querySelector('.search-btn').click();
+}
+</script>
+{% endblock %}
